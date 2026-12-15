@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>樓梯下系統櫃 3D 設計</title>
-<meta name="claude:search" content="樓梯下方系統櫃的互動 3D 設計圖。可以旋轉視角、點門片和抽屜打開、在十款板材之間切換門片與展示格的顏色，也能看 Blender 渲染的完稿圖。畫面是一個有樓梯、磁磚腰牆和石材地板的房間模型，旁邊是配色面板。Under-stair cabinet 3D configurator, three.js WebGL viewer.">
+<meta name="claude:search" content="樓梯下方系統櫃與屏風的互動 3D 設計圖。可以旋轉視角、點門片和抽屜打開；屏風可換成左右兩扇的浮雕雕花板（竹、梅、蘭、菊、蝙蝠葫蘆、福祿壽、歐式卷草、哥德花窗、圓月梅枝、遠山）、線條格或玻璃，花板材質與櫃體板材也能換。畫面是一個有樓梯、磁磚腰牆和石材地板的房間模型，旁邊是選項面板。Under-stair cabinet and carved lattice screen 3D configurator, three.js WebGL viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chip{border:1px solid #ffffff40;background:#15191899;color:#f1f4f2;border-radius:999px;padding:6px 14px;font-size:14px;backdrop-filter:blur(6px)}
 .chip:hover{background:#151918cc}
 .chip.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
-aside{width:360px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:22px}
+aside{width:384px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:22px}
 h1{font-family:var(--display);font-size:26px;line-height:1.25;margin:0;text-wrap:balance}
 .lede{margin:6px 0 0;color:var(--muted);font-size:14px}
 h2{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
@@ -43,24 +43,62 @@ section{display:flex;flex-direction:column}
 .sw button span{position:absolute;left:4px;bottom:2px;font-size:11px;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
 .sw button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
 #presets{display:grid;gap:6px}
-#presets button{display:grid;grid-template-columns:22px 22px 1fr auto;align-items:center;column-gap:6px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 10px;text-align:left}
+#presets button{display:grid;grid-template-columns:22px 22px 1fr;align-items:center;column-gap:6px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 10px;text-align:left}
 #presets button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-#presets i{width:22px;height:22px;border-radius:4px;background-size:200%;border:1px solid var(--line)}
-#presets b{font-weight:500;margin-left:4px}
+#presets i{grid-row:1 / span 2;width:22px;height:22px;border-radius:4px;background-size:200%;border:1px solid var(--line)}
+#presets b{font-weight:500;margin-left:4px;grid-column:3}
 #presets em{font-style:normal;font-size:12px;background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:1px 6px;margin-left:8px}
-#presets small{color:var(--muted);font-variant-numeric:tabular-nums;grid-column:4}
+#presets small{color:var(--muted);font-variant-numeric:tabular-nums;grid-column:3;margin-left:4px;font-size:12.5px}
 .zones{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
 .zones li{display:grid;grid-template-columns:24px 1fr;gap:8px}
 .zones li>b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:13px}
 .zones span{color:var(--muted)}
 .renders{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .renders a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.renders a:first-child{grid-column:1/-1}
 .renders img{display:block;width:100%;height:auto}
 .note{font-size:13px;color:var(--muted);margin:0}
 .wide{border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 12px}
 dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:92vh}
 dialog img{display:block;max-width:96vw;max-height:92vh}
 dialog::backdrop{background:#000c}
+[hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:transparent;padding:8px 0;font-weight:500}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 12px;font-size:14px}
+.tabs button small{margin-left:5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tabs button[aria-pressed="true"] small{color:inherit}
+.pats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pats button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 5px 4px;display:grid;gap:3px;min-width:0}
+.pats canvas{display:block;width:100%;height:auto;border-radius:4px}
+.pats span{font-size:13px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.pats button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.cv{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cv button{position:relative;border:1px solid var(--line);background:transparent;border-radius:7px;padding:3px 3px 2px;display:grid;gap:2px;min-width:0}
+.cv img{display:block;width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:4px}
+.cv span{font-size:12.5px;line-height:1.35;text-align:center;white-space:nowrap}
+.cv button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.cv em{position:absolute;top:5px;font-style:normal;font-size:11.5px;line-height:1;padding:3px 5px;border-radius:4px;background:var(--accent);color:#fff}
+.cv em.l{left:5px}.cv em.r{right:5px}
+.sub{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em}
+.picked small{display:block;color:var(--muted);font-size:13px}
+.sw.five{grid-template-columns:repeat(5,1fr)}
+.sw button.sp span{left:0;right:0;bottom:2px;text-align:center;font-size:11px;letter-spacing:0}
+.sw button.sp[data-id="white"] span{color:#1d2523;text-shadow:none}
+.glass{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.glass button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 9px;text-align:left}
+.glass button i{width:26px;height:26px;border-radius:4px;border:1px solid var(--line);flex:none}
+.glass button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.g-clear i{background:linear-gradient(135deg,#eef8f5 0 40%,#cfe6df 40% 55%,#eef8f5 55%)}
+.g-reeded i{background:repeating-linear-gradient(90deg,#eaf4f1 0 2px,#b5cbc5 2px 4px)}
+.g-frost i{background:#e3e9e7}
+.g-tea i{background:linear-gradient(135deg,#c79c6e 0 40%,#a67a4c 40% 55%,#c79c6e 55%)}
+.src{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.src a{color:var(--accent)}
 @media (max-width:820px){
   body{flex-direction:column}
   .stage{flex:none;height:56%}
@@ -71,59 +109,102 @@ dialog::backdrop{background:#000c}
 </head>
 <body>
 <div class="stage">
-  <canvas id="view" aria-label="樓梯下系統櫃 3D 模型，可拖曳旋轉"></canvas>
+  <canvas id="view" aria-label="樓梯下系統櫃與屏風 3D 模型，可拖曳旋轉"></canvas>
   <div id="loading">載入 3D 模型中…</div>
   <p class="hint">拖曳旋轉・滾輪或雙指縮放・點門片或抽屜可以打開</p>
   <div class="views">
     <button class="chip primary" id="toggleAll" type="button">全部打開</button>
+    <button class="chip" type="button" data-view="all">全景</button>
     <button class="chip" type="button" data-view="front">正面</button>
+    <button class="chip" type="button" data-view="cab">櫃體</button>
     <button class="chip" type="button" data-view="sofa">沙發側</button>
-    <button class="chip" type="button" data-view="corner">樓梯口</button>
-    <button class="chip" type="button" data-view="close">近看</button>
+    <button class="chip" type="button" data-view="screen">看屏風</button>
   </div>
 </div>
 <aside>
   <header>
-    <h1>樓梯下系統櫃設計</h1>
-    <p class="lede">清空雜物後，沿著樓梯斜度做一整排到頂的收納櫃，總長約 3.5 公尺。</p>
+    <h1>樓梯下系統櫃與屏風</h1>
+    <p class="lede">照你的 SketchUp 配置與尺寸建模：屏風、玻璃展示櫃、矮櫃、掃地用具格和除濕機位置。屏風可以換雕花板、線條格或玻璃。</p>
   </header>
   <section>
-    <h2>建議配色</h2>
+    <h2>屏風樣式</h2>
+    <div class="seg" id="infillSeg"></div>
+    <div id="carveOpts">
+      <div class="tabs" id="leafTabs"></div>
+      <div class="cv" id="carveGrid"></div>
+      <p class="picked" style="margin-top:10px"><b id="cvName"></b><small id="cvNote"></small></p>
+    </div>
+    <div id="latticeOpts" hidden>
+      <div class="tabs" id="groupTabs"></div>
+      <div class="pats" id="patterns"></div>
+      <p class="picked" style="margin-top:10px"><b id="patName"></b><small id="patNote"></small></p>
+    </div>
+    <div id="matOpts">
+      <h3 class="sub">花板材質</h3>
+      <p class="picked" id="latName"></p>
+      <div class="sw five" id="latSw"></div>
+    </div>
+    <div id="glassOpts" hidden>
+      <p class="picked"><b id="glassName"></b><small id="glassNote"></small></p>
+      <div class="glass" id="glassSw"></div>
+    </div>
+  </section>
+  <section>
+    <h2>建議搭配</h2>
     <div id="presets"></div>
   </section>
   <section>
-    <h2>門片與側板</h2>
+    <h2>門片、封板與屏風框</h2>
     <p class="picked" id="frontName"></p>
     <div class="sw" id="frontSw"></div>
   </section>
   <section>
-    <h2>展示格與檯面</h2>
+    <h2>檯面與展示櫃背板</h2>
     <p class="picked" id="accentName"></p>
     <div class="sw" id="accentSw"></div>
   </section>
   <section>
-    <h2>櫃體配置（由左到右）</h2>
+    <h2>配置與尺寸</h2>
     <ul class="zones">
-      <li><b>1</b><div>側邊開放層架<br><span>面向沙發，利用高櫃後方的空間放書和擺飾。</span></div></li>
-      <li><b>2</b><div>雙開門高櫃，寬 110 公分<br><span>上方吊掛外套，下方兩層放鞋和包包。</span></div></li>
-      <li><b>3</b><div>穿鞋椅與展示格，寬 90 公分<br><span>坐墊下是兩個抽屜，層板下有間接燈。</span></div></li>
-      <li><b>4</b><div>兩座側拉櫃，各寬 45 公分<br><span>整座拉出來，深處的東西也拿得到。</span></div></li>
-      <li><b>5</b><div>矮門櫃，寬 57 公分<br><span>放除濕機、吸塵器這類常搬動的家電。</span></div></li>
+      <li><b>1</b><div>屏風，寬 104、厚 10 公分，做到天花板<br><span>上半 96 × 136 公分裝左右兩扇雕花板（各 48 × 136），也可換線條格或玻璃；下半是封門板。</span></div></li>
+      <li><b>2</b><div>玻璃展示櫃，寬 104、深 50、高 222 公分<br><span>面向沙發。上半玻璃雙開門、三片玻璃層板加頂燈，下半封門板。</span></div></li>
+      <li><b>3</b><div>側邊開放層架，寬 42 公分<br><span>展示櫃背面下方，朝樓梯這一側開三層。</span></div></li>
+      <li><b>4</b><div>矮櫃，高 80、深 60、長 159 公分<br><span>比樓梯面內縮 44 公分。雙開門、三抽屜、單開門，上面是木檯面。</span></div></li>
+      <li><b>5</b><div>掃地用具格，淨寬 49.8 公分<br><span>內高由 104 降到 67.3 公分，斜頂門片。</span></div></li>
+      <li><b>6</b><div>除濕機位置，寬 49.1、淨高 49 公分<br><span>百葉門片，關著也能通風。</span></div></li>
     </ul>
   </section>
   <section>
-    <h2>Blender 渲染圖（暖白橡配色）</h2>
+    <h2>Blender 渲染圖</h2>
     <div class="renders">
-      <a href="render_front.jpg" data-zoom><img src="render_front.jpg" alt="正面渲染圖" loading="lazy"></a>
-      <a href="render_side.jpg" data-zoom><img src="render_side.jpg" alt="沙發側渲染圖" loading="lazy"></a>
+      <a href="render_screen.jpg" data-zoom><img src="render_screen.jpg" alt="屏風近照：蝙蝠葫蘆與竹，自然義橡" loading="lazy"></a>
+      <a href="render_screen_antique.jpg" data-zoom><img src="render_screen_antique.jpg" alt="屏風近照：梅與蘭，深色做舊" loading="lazy"></a>
+      <a href="render_screen_cloud.jpg" data-zoom><img src="render_screen_cloud.jpg" alt="屏風近照：雲紋地福祿壽，深色做舊" loading="lazy"></a>
+      <a href="render_screen_euro.jpg" data-zoom><img src="render_screen_euro.jpg" alt="屏風近照：歐式卷草，白色烤漆" loading="lazy"></a>
+      <a href="render_sofa_moon.jpg" data-zoom><img src="render_sofa_moon.jpg" alt="沙發側渲染圖：圓月梅枝，自然義橡" loading="lazy"></a>
+      <a href="render_sofa.jpg" data-zoom><img src="render_sofa.jpg" alt="沙發側渲染圖，屏風為雕花板" loading="lazy"></a>
+      <a href="render_wide.jpg" data-zoom><img src="render_wide.jpg" alt="正面全景渲染圖" loading="lazy"></a>
+      <a href="render_front.jpg" data-zoom><img src="render_front.jpg" alt="櫃體斜角渲染圖" loading="lazy"></a>
+      <a href="render_sofa_glass.jpg" data-zoom><img src="render_sofa_glass.jpg" alt="沙發側渲染圖，屏風為清玻璃" loading="lazy"></a>
     </div>
   </section>
-  <p class="note">尺寸是從照片估算的：樓梯寬約 104 公分、平台下淨高約 222 公分。施工前請師傅到現場丈量。板材顏色與木紋為近似模擬，請以實體色板為準。</p>
+  <section>
+    <h2>花板說明與參考</h2>
+    <div class="renders" style="margin-bottom:10px"><a href="render_panels.jpg" data-zoom><img src="render_panels.jpg" alt="十款雕花板的浮雕預覽：竹、梅、蘭、菊、蝙蝠葫蘆、福祿壽、歐式卷草、哥德花窗、圓月梅枝、遠山" loading="lazy"></a></div>
+    <p class="note" style="margin-bottom:8px">花板比照東陽木雕式的作法：外框、上下拐子回紋格加團壽、中間如意形開光，裡面是浮雕；「福祿壽」是整片雲紋透雕地加高浮雕；歐美風有兩款：「歐式卷草」是甕瓶、茛苕葉渦卷和棕櫚飾的古典花板，「哥德花窗」是尖拱、玫瑰窗加三葉四葉飾的窗格；簡約風也有兩款：「圓月梅枝」是直條格柵加圓月開光和一枝梅，「遠山」是層疊山形、日輪和流雲。團壽做成左右對稱，從屏風兩面看都是正的。左右選同一款時，右扇會鏡射成對。人物、瑞獸這類雕塑題材沒有做，那要靠師傅手雕或現成花板。</p>
+    <ul class="src">
+      <li><a href="https://www.metmuseum.org/art/collection/search/39494">大都會博物館：蝙蝠諧音「福」的吉祥紋</a></li>
+      <li><a href="https://www.ourchinastory.com/zh/amp/11079">蘇州園林花窗：冰裂紋與梅花</a></li>
+      <li><a href="https://paper.people.com.cn/rmrbwap/html/2024-10/05/nw.D110000renmrb_20241005_1-06.htm">人民日報：園林花窗的紋樣</a></li>
+      <li><a href="https://cs.uwaterloo.ca/~csk/other/phd/kaplan_diss_starpatterns_print.pdf">Kaplan：伊斯蘭星形幾何紋的作法</a></li>
+    </ul>
+  </section>
+  <p class="note">總寬 311.5 公分、斜度與各格尺寸取自你的 SketchUp；圖上沒標的（屏風開口、展示櫃門高、矮櫃分格）是我估的，施工前請師傅現場丈量。除濕機格淨高只有 49 公分，買機器前先量機身。板材顏色、木紋和金屬色為近似模擬，請以實體色板為準。花板圖樣是程式生成的設計示意，實際雕工與細節以廠商打樣為準。</p>
 </aside>
 <dialog id="zoom"><img alt=""></dialog>
 <script>
 document.querySelectorAll('[data-zoom]').forEach(function(a){
-  a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('zoom');d.querySelector('img').src=a.getAttribute('href');d.querySelector('img').alt=a.querySelector('img').alt;d.showModal();});
+  a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('zoom');d.querySelector('img').src=a.querySelector('img').src;d.querySelector('img').alt=a.querySelector('img').alt;d.showModal();});
 });
 document.getElementById('zoom').addEventListener('click',function(){this.close();});
 </script>
